@@ -1,12 +1,108 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.createRequestContext = void 0;
-function createRequestContext(request) {
-    return {
-        method: request.method,
-        url: request.url,
-        headers: Object.fromEntries(request.headers.entries()),
-        body: undefined,
-    };
-}
-exports.createRequestContext = createRequestContext;
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatisations de gestion pour artisans — factures, relances, rendez-vous</title>
+<meta name="description" content="Vos factures partent depuis votre téléphone, le client reçoit un lien de paiement, les relances se font toutes seules. A partir de 250 €/mois, sans matériel, résiliable à tout moment.">
+<style>
+:root{--ink:#1c2430;--mut:#5b6675;--acc:#1a4d8f;--bg:#ffffff;--soft:#f2f5f9;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+header{padding:48px 0 32px;border-bottom:2px solid var(--soft)}
+h1{font-size:26px;line-height:1.25;color:var(--acc)}
+.tag{margin-top:12px;color:var(--mut);font-size:17px}
+section{padding:36px 0;border-bottom:1px solid var(--soft)}
+h2{font-size:20px;margin-bottom:16px}
+ul{list-style:none}
+li{padding-left:26px;position:relative;margin:8px 0}
+li:before{content:"›";position:absolute;left:8px;color:var(--acc);font-weight:700}
+.cards{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:720px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{border:1px solid #d7dee7;border-radius:10px;padding:20px}
+.card h3{font-size:18px;color:var(--acc)}
+.price{font-size:26px;font-weight:700;margin:6px 0 10px}
+.price span{font-size:14px;font-weight:400;color:var(--mut)}
+.btn{display:block;text-align:center;background:var(--acc);color:#fff;text-decoration:none;padding:12px;border-radius:8px;font-weight:600;margin-top:14px}
+.btn:hover{background:#123a6e}
+.trust{background:var(--soft);border-radius:10px;padding:16px}
+.mail{color:var(--acc);font-weight:700;text-decoration:none}
+footer{padding:28px 0 40px;color:var(--mut);font-size:13px}
+footer .mail{color:var(--mut);font-weight:400}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+<h1>Automatisations de gestion pour artisans et petits commerces</h1>
+<p class="tag">Factures, relances d'impayés, rendez-vous : votre gestion tourne toute seule, pilotée depuis votre téléphone.</p>
+</header>
+
+<section>
+<h2>Le quotidien que je corrige</h2>
+<ul>
+<li>La facture part des semaines après l'intervention, et se règle des semaines plus tard.</li>
+<li>Les relances d'impayés tombent dans l'oubli, faute de temps.</li>
+<li>Les demandes de rendez-vous arrivent par messages, au moment où vous êtes sous un évier ou sur un échafaudage.</li>
+</ul>
+</section>
+
+<section>
+<h2>Ce que je mets en place, concrètement</h2>
+<ul>
+<li>La facture part le jour de l'intervention, depuis votre téléphone.</li>
+<li>Le client reçoit un lien de paiement en ligne : il paie en deux clics, par carte.</li>
+<li>Les relances d'impayés partent toutes seules, avec le lien de paiement.</li>
+<li>La prise de rendez-vous se fait en ligne, avec confirmations automatiques.</li>
+<li>Sans matériel à acheter : tout fonctionne avec vos outils actuels.</li>
+</ul>
+</section>
+
+<section>
+<h2>Formules (déploiement inclus)</h2>
+<div class="cards">
+<div class="card">
+<h3>Essentiel</h3>
+<p class="price">250 €<span> / mois</span></p>
+<p>Facturation avec lien de paiement et relances automatiques des impayés. Mise en place complète incluse.</p>
+<a class="btn" href="https://buy.stripe.com/eVq6oH9Iw5ze7R22QH28806">Choisir Essentiel</a>
+</div>
+<div class="card">
+<h3>Croissance</h3>
+<p class="price">320 €<span> / mois</span></p>
+<p>Essentiel, plus la prise de rendez-vous en ligne avec confirmations automatiques.</p>
+<a class="btn" href="https://buy.stripe.com/5kQ5kD2g48Lq1sE8b128804">Choisir Croissance</a>
+</div>
+<div class="card">
+<h3>Pilier</h3>
+<p class="price">400 €<span> / mois</span></p>
+<p>Croissance, plus le suivi mensuel et les ajustements de vos automatisations, en priorité.</p>
+<a class="btn" href="https://buy.stripe.com/bJedR95sgbXCdbm4YP28805">Choisir Pilier</a>
+</div>
+</div>
+<p style="margin-top:14px;font-size:14px;color:#5b6675">Le détail exact de chaque formule est indiqué sur la page de paiement. Paiement sécurisé par Stripe. Sans engagement : résiliable à tout moment.</p>
+</section>
+
+<section>
+<h2>Comment ça se passe</h2>
+<div class="trust">
+<p><strong>1.</strong> Vous écrivez un mot à <a class="mail" href="mailto:vigilantemaking@gmail.com">vigilantemaking@gmail.com</a> avec votre métier et votre ville.</p>
+<p><strong>2.</strong> Je reviens vers vous avec le détail et une démonstration en ligne, adaptée à votre activité.</p>
+<p><strong>3.</strong> Si ça vous convient, vous choisissez votre formule ci-dessus, et le déploiement démarre. Vous pilotez tout depuis votre téléphone.</p>
+</div>
+</section>
+
+<section>
+<h2>Qui je suis</h2>
+<p>Vigilante Making — automatisations de gestion pour petites entreprises. Intervention entièrement à distance, partout en France. Contact : <a class="mail" href="mailto:vigilantemaking@gmail.com">vigilantemaking@gmail.com</a>.</p>
+</section>
+
+<footer>
+<p>Prospection commerciale B2B conforme à la réglementation française. Vous ne souhaitez plus recevoir ces messages ? Répondez « STOP » à <a class="mail" href="mailto:vigilantemaking@gmail.com">vigilantemaking@gmail.com</a>.</p>
+</footer>
+
+</div>
+</body>
+</html>
